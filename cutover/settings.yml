@@ -125,6 +125,14 @@ membership.features.subscription_on_details?:
 membership.after_signup_path:
   value: ""
   note: Blank sends new readers to their details page, as NZFFA's old page did.
+membership.help_path:
+  value: ""
+  note: NZFFA's subscription form had no Help link.
+membership.subscription_form_path:
+  decide: >-
+    The address of the printable subscription form (the PDF in the asset
+    named by the old nzffa.subscription_form_asset_id setting) once it's on
+    the new site, or blank for no link on the registration page.
 membership.features.magazine?:
   value: "true"
 membership.magazine.name:

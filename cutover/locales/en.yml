@@ -1,0 +1,40 @@
+# NZFFA's own wording for the membership manager's pages, replacing the
+# gem's defaults (radiant_membership_manager's config/locales). Copy into
+# the new site's config/locales/ at cutover; add to it as more pages are
+# ported.
+en:
+  radiant_membership_manager:
+    registration:
+      # The old registration page's wording.
+      intro: "Registration with NZFFA is free. Once registered you have many choices... sign up for free e-newsletters or choose from a range of subscription options."
+      # The old registration page's "So why register?" box. Check the
+      # prices in it before cutover.
+      about_html: |
+        <h3>Registration</h3>
+        <p>So why register?&nbsp;Well, you don&#39;t have to be a member to receive benefits from&nbsp;NZFFA. Register and you can choose to subscribe to our free&nbsp;monthly&nbsp;e-newsletter, with all the latest grower events, news,&nbsp;information and forest growers levy funded projects. You can also subscribe to the Farm Forestry Timbers newsletter, a regular blog and snapshot of what&#39;s happening with locally grown&nbsp;specialty timbers and what they offer as a natural material.</p>
+        <h3>Membership</h3>
+        <p>
+        First register. Once registered you can then choose from a suite of membership options available online.
+        <strong>Membership starts at $61 per year. Tree Grower magazine is optional and an additional $58 per year**. You can also join as many regional branches and action groups as you like, including Farm Forestry Timbers.</strong>
+        </p>
+        <p>A range of&nbsp;membership options are available. The benefits of membership include:</p>
+        <ul>
+        <li>An optional subscription to NZ Tree Grower magazine</li>
+        <li>Access to back issues of Tree Grower magazine as pdf files on the website</li>
+        <li>Login access to restricted content on the website</li>
+        <li>A monthly members newsletter</li>
+        <li>
+        You can join regional
+        <a href='/members/branches/' target='_blank'>Branches</a>
+        </li>
+        <li>
+        You can join national
+        <a href='/members/special-interest-groups/' target='_blank'>Action Groups</a>
+        </li>
+        <li>
+        You can join
+        <a href='/specialty-timber-market/' target='_blank'>Farm Forestry Timbers</a>
+        and list your products and services in the marketplace. Farm Forestry Timbers is an&nbsp;advocacy body for locally grown specialty timbers.
+        </li>
+        </ul>
+        <p>** International subscriptions are also available.</p>

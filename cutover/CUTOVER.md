@@ -91,7 +91,9 @@ manager's engine has them).
      tables once `group_subscriptions` is checked against them.
 3. Apply `groups.yml` on the new site only (the old site needs today's tree).
 4. Apply `settings.yml` and `levels.yml`.
-5. Carry over the site's own locale texts from `config/locales/en.yml`
+5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
+   membership pages' own wording). Carry over the site's own locale texts
+   from `config/locales/en.yml`
    (reader wording and message option labels). Model labels and messages
    now go under `activerecord.attributes."radiant_reader/reader"` and the
    like, not `reader`.
