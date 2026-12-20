@@ -41,6 +41,11 @@ membership.fax:
   note: From the old donation receipt; confirm with NZFFA, or leave blank if the fax has gone.
 membership.tax_label:
   value: "GST#"
+membership.tax_name:
+  default: GST
+membership.bank_account:
+  value: 06 0501 0145507 00
+  note: The old remittance advice's direct-credit account; confirm with NZFFA.
 membership.tax_number:
   value: 13-843-503
 membership.charity_statement:
@@ -95,6 +100,9 @@ membership.special_cases:
     Options only = 900
     Olsens = 110
   note: Generic names for NZFFA's codes. Decide the wording with NZFFA, especially "Olsens".
+membership.pricing.complimentary_magazine_codes:
+  value: "102"
+  note: The old complimentary Tree Grower special case.
 membership.pricing.life_member_codes:
   value: "107 101"
 membership.pricing.main_group_levy_waived_codes:
@@ -125,6 +133,14 @@ membership.features.subscription_on_details?:
 membership.after_signup_path:
   value: ""
   note: Blank sends new readers to their details page, as NZFFA's old page did.
+membership.print_notes:
+  value: |
+    204 = Pay for Additional Options separately from the Direct Debit or contact us to change the amount
+    101 = As you are a Life Member of your branch, your base subscription is paid by the branch. However, you are welcome to purchase any of the Optional Additional items below:
+    111 = Paid branch life member.
+    107 = As you are a Life Member of NZFFA, your base subscription is paid by the association. However, you are welcome to purchase any of the Optional Additional items below:
+    110 = The invoice for your subscription will be sent directly to PF Olsen's head office. For your information, the preceding were paid last year on your behalf. The following are further subscription options that you may select - please contact NZFFA National Office to amend the invoice
+  note: The old printed account's notes for these special cases, each now one line. Check them with NZFFA.
 membership.help_path:
   value: ""
   note: NZFFA's subscription form had no Help link.

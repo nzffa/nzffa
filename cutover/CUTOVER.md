@@ -73,8 +73,8 @@ manager's engine has them).
    adds generic columns; the import then fills them and removes NZFFA's
    own columns:
    - readers: `nzffa_membership_id` → `membership_id`.
-   - subscriptions: `ha_of_planted_trees` → `level` (its value is the
-     level's key); `main_branch_id` → `main_group_id`;
+   - subscriptions: `ha_of_planted_trees` → `level` ("0 - 10" → `0-10`,
+     "11 - 40" → `11-40`, "41+" → `41-plus`); `main_branch_id` → `main_group_id`;
      `receive_tree_grower_magazine`, `tree_grower_delivery_location` and
      `nz_tree_grower_copies` → `magazine_tier` (`new_zealand`,
      `australia`, `everywhere_else`) and `magazine_copies`;
@@ -97,7 +97,12 @@ manager's engine has them).
    (reader wording and message option labels). Model labels and messages
    now go under `activerecord.attributes."radiant_reader/reader"` and the
    like, not `reader`.
-6. Set `reader.layout`.
+6. In the site's `/css/subscription-form.css` stylesheet page, which the
+   printed invoice and renewal form load, rename the classes
+   `nzffa-logo-box` → `logo-box`, `nzffa-logo` → `logo`,
+   `nzffa-address` → `org-address` and `nzffa-contact-details` →
+   `org-contact-details`.
+7. Set `reader.layout`.
 
 ## 4. After cutover
 

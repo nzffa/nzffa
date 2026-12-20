@@ -38,3 +38,22 @@ en:
         </li>
         </ul>
         <p>** International subscriptions are also available.</p>
+    subscription_form:
+      # The old subscription form's wording.
+      level: "How many hectares of planted trees do you have?"
+      group_heading: "Select the %{heading} that you want to be a member of"
+      own_group_heading: "%{group} Marketplace"
+      main_group: "Select the main Branch or Action Group you want to belong to"
+      main_group_note: "Your primary branch Councillor participates in Association decision making."
+      magazine_heading: "%{magazine} Magazine"
+      magazine_about: "This Quarterly publication is the official Journal of the NZ Farm Forestry Association. Get it delivered."
+      magazine_subscribe: "Subscribe to %{magazine} Magazine"
+      magazine_copies_question: "Do you want more than 1 copy of each edition? If so, how many copies of each edition of %{magazine} would you like?"
+    subscription:
+      # The old subscription page's wording.
+      in_group: "Listing in %{group} Marketplace?"
+      level: "Forest Area:"
+      magazine: "Receive %{magazine} Magazine?"
+    print:
+      # The old printed account's total for overseas magazine subscriptions.
+      total_tax_free: "NZ Dollar Total"

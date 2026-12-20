@@ -7,21 +7,22 @@
 #   from_group:   an old reader group whose annual_levy is the price
 
 levels:
-  # Keys are the old subscriptions' ha_of_planted_trees values, so each
-  # subscription keeps its level.
-  - key: "0 - 10"
+  # Keys are lower-case letters, digits, - and _; the import maps the old
+  # subscriptions' ha_of_planted_trees values to them ("0 - 10" → 0-10,
+  # "11 - 40" → 11-40, "41+" → 41-plus), so each keeps its level.
+  - key: 0-10
     name: Forest size levy 0 - 10 ha
     description: 0 to 10 hectares planted
     annual_price: { from_setting: "nzffa.forest_size_0-10_levy" }
     current_account_code: 4-1400
     advance_account_code: 2-3350
-  - key: "11 - 40"
+  - key: 11-40
     name: Forest size levy 11 - 40 ha
     description: 11 to 40 hectares planted
     annual_price: { from_setting: "nzffa.forest_size_11-40_levy" }
     current_account_code: 4-1402
     advance_account_code: 2-3350
-  - key: "41+"
+  - key: 41-plus
     name: Forest size levy 41+ ha
     description: 41 or more hectares planted
     annual_price: { from_setting: "nzffa.forest_size_41+_levy" }
@@ -53,11 +54,13 @@ magazine_tiers:
     group_id: 81
     price_per_copy: { from_group: 81 }
     current_account_code: 4-1500
+    tax_free: true # no GST on overseas deliveries; the print says "NZ Dollar Total"
   - key: everywhere_else
     name: Rest of world
     group_id: 82
     price_per_copy: { from_group: 82 }
     current_account_code: 4-1500
+    tax_free: true # no GST on overseas deliveries; the print says "NZ Dollar Total"
   # Check 80/81/82 against nzffa.tg_magazine_nz_group_id,
   # tgm_australia_group_id and tgm_everywhere_else_group_id (checks.sql).
 
