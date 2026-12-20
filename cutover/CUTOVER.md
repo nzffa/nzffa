@@ -56,6 +56,8 @@ manager's engine has them).
 - Rails credentials (never in this repository):
   - `windcave:` REST API username and key
   - `xero:` the Xero app's client id and secret
+  - `active_record_encryption:` keys for the Xero tokens
+    (`bin/rails db:encryption:init`)
 
 ## 3. Cutover
 
@@ -67,6 +69,26 @@ manager's engine has them).
    number; subscriptions' `belongs_to_fft` becomes subscription group 229,
    `tree_grower_delivery_location` and `nz_tree_grower_copies` the magazine
    tier and copies, `main_branch_id` the main group.
+   The membership manager's migration keeps the old tables and rows and
+   adds generic columns; the import then fills them and removes NZFFA's
+   own columns:
+   - readers: `nzffa_membership_id` → `membership_id`.
+   - subscriptions: `ha_of_planted_trees` → `level` (its value is the
+     level's key); `main_branch_id` → `main_group_id`;
+     `receive_tree_grower_magazine`, `tree_grower_delivery_location` and
+     `nz_tree_grower_copies` → `magazine_tier` (`new_zealand`,
+     `australia`, `everywhere_else`) and `magazine_copies`;
+     `contribute_to_research_fund`, `research_fund_contribution_amount`
+     and `research_fund_contribution_is_donation` → `contribution_amount`
+     and `contribution_is_donation`; `belong_to_fft` → a
+     `group_subscriptions` row for group 229 where it isn't there already.
+     Then remove those columns, and `membership_type`, `term` and
+     `special_interest_groups`.
+   - groups: each branch's and action group's `annual_levy` and
+     `account_codes` → a `subscription_groups` row (levels.yml), then
+     remove the two columns.
+   - Drop the old `subscriptions_branches` and `action_groups_subscriptions`
+     tables once `group_subscriptions` is checked against them.
 3. Apply `groups.yml` on the new site only (the old site needs today's tree).
 4. Apply `settings.yml` and `levels.yml`.
 5. Carry over the site's own locale texts from `config/locales/en.yml`
