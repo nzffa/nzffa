@@ -1,0 +1,73 @@
+# NZFFA's levels, add-ons, magazine tiers and subscription groups, as the
+# membership manager's records. Prices are read from the old site at
+# cutover (from:), so they match what members pay today; account codes are
+# the ones the old code sent to Xero.
+#
+#   from_setting: an old Radiant setting holding the price in whole dollars
+#   from_group:   an old reader group whose annual_levy is the price
+
+levels:
+  # Keys are the old subscriptions' ha_of_planted_trees values, so each
+  # subscription keeps its level.
+  - key: "0 - 10"
+    name: Forest size levy 0 - 10 ha
+    description: 0 to 10 hectares planted
+    annual_price: { from_setting: "nzffa.forest_size_0-10_levy" }
+    current_account_code: 4-1400
+    advance_account_code: 2-3350
+  - key: "11 - 40"
+    name: Forest size levy 11 - 40 ha
+    description: 11 to 40 hectares planted
+    annual_price: { from_setting: "nzffa.forest_size_11-40_levy" }
+    current_account_code: 4-1402
+    advance_account_code: 2-3350
+  - key: "41+"
+    name: Forest size levy 41+ ha
+    description: 41 or more hectares planted
+    annual_price: { from_setting: "nzffa.forest_size_41+_levy" }
+    current_account_code: 4-1403
+    advance_account_code: 2-3350
+
+add_ons:
+  - key: admin
+    name: Admin levy
+    annual_price: { from_setting: nzffa.admin_levy }
+    required: true
+    waived_for_life_members: true
+    note: >
+      With main groups on, the admin levy goes to the main group's own admin
+      accounts (the group's third "Xero account codes" entry; the second when
+      paid in advance), as before. OPEN (Dean, 2026-12-15): whether it should
+      always go to the add-on's own accounts instead; decide once checks.sql
+      shows whether the branches list the same admin accounts.
+
+magazine_tiers:
+  # The old magazine groups; their annual_levy was the price per copy.
+  - key: new_zealand
+    name: New Zealand
+    group_id: 80
+    price_per_copy: { from_group: 80 }
+    current_account_code: 4-1500
+  - key: australia
+    name: Australia
+    group_id: 81
+    price_per_copy: { from_group: 81 }
+    current_account_code: 4-1500
+  - key: everywhere_else
+    name: Rest of world
+    group_id: 82
+    price_per_copy: { from_group: 82 }
+    current_account_code: 4-1500
+  # Check 80/81/82 against nzffa.tg_magazine_nz_group_id,
+  # tgm_australia_group_id and tgm_everywhere_else_group_id (checks.sql).
+
+subscription_groups:
+  # Every branch and action group, and the marketplace, from the old groups'
+  # annual_levy and "Xero account codes" (Legacy::NzffaSubscriptionGroups).
+  import: every group below nzffa.branches_group_id and nzffa.action_groups_group_id
+  marketplace:
+    group_id: 229
+    annual_levy: { from_setting: nzffa.full_member_marketplace_levy }
+  note: >
+    PRICE CHANGE to tell NZFFA: a life member whose main group is an action
+    group no longer pays its levy (the old code charged it).

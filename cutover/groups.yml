@@ -1,0 +1,39 @@
+# NZFFA's reader group tree on the Rails 8 site. Make these moves only at
+# cutover: the old site finds branches and action groups as direct children
+# of root holder groups, so moving them on the live old site breaks its
+# branch lists.
+
+members_group: 232  # Full Membership. Every group below it, at any depth, is a subscription group; one with children is a form heading.
+
+move_below_members:
+  - group: { from_setting: nzffa.branches_group_id }
+    note: The "Branches" holder, with every branch below it.
+  - group: { from_setting: nzffa.action_groups_group_id }
+    note: The "Action groups" holder, with every action group below it.
+  - group: 229
+    note: Farm Forestry Timbers marketplace, directly below 232 (or under a "Marketplace" holder, NZFFA's choice).
+  - group: [80, 81, 82]
+    note: NZ Tree Grower delivery groups (priced by the magazine, not as levy groups). Decide whether they sit below 232 or outside it.
+
+create:
+  - name: Member roles
+    setting: membership.roles_group_id
+    move_below: [203, 216, 220, 214, 205, 235, 226]
+    note: Councillors, presidents, treasurers, newsletter editors, executive, research committee, Neil Barr trustee. Secretaries (219) keep their own setting.
+
+stay_outside_members:
+  - 211  # national newsletter (the one opt-in)
+  - 255  # non-members (small-scale forest growers)
+  - 230  # FFT newsletter: no longer a newsletter (see CUTOVER.md)
+  - 204  # direct debit
+  - 237  # past members (status group)
+  - 240  # postal mail
+  - { from_setting: nzffa.non_renewed_members_group_id }
+  - { from_setting: nzffa.resigned_members_group_id }
+
+must_stay_root:
+  - { from_setting: conference.root_group_id }  # its children are conference days; nested, days become options
+
+no_longer_used:
+  - { from_setting: nzffa.non_renewed_fft_members_group_id }
+    # Dean, 2026-12-15: lapsed marketplace members are treated like any lapsed member.

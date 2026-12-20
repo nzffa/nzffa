@@ -1,0 +1,178 @@
+# NZFFA's Radiant settings on the Rails 8 site.
+#
+# Every key is a setting the Rails 8 gems read. Each has exactly one of:
+#   value:   set it to this
+#   from:    copy this setting from the old site's config table at cutover
+#   decide:  a question to settle with NZFFA before cutover (then becomes value:)
+#   default: true, to keep the gem's default (written here so nothing is missed)
+# and optionally note: why.
+#
+# Group ids are the old site's. Groups to be created at cutover (see
+# groups.yml) are "decide" until they exist.
+
+# --- The organisation -------------------------------------------------------
+membership.name:
+  value: New Zealand Farm Forestry Association
+membership.short_name:
+  value: NZFFA
+membership.website:
+  value: https://www.nzffa.org.nz
+membership.contact_email:
+  value: admin@nzffa.org.nz
+membership.sender_email:
+  value: noreply@nzffa.org.nz
+  note: The old emails came from noreply@nzffa.org.nz (renewals, marketplace) or admin@nzffa.org.nz (office notices).
+membership.reply_to_email:
+  value: noreply@nzffa.org.nz
+  note: As the old emails' reply-to. Decide with NZFFA whether replies should reach admin@ instead.
+membership.back_office_emails:
+  value: admin@nzffa.org.nz
+membership.postal_address:
+  value: |
+    PO Box 10349
+    The Terrace
+    Wellington 6143
+  note: The old invoice and receipt said Waterloo Quay, Wellington 6140, which is out of date (Dean, 2026-12-16).
+membership.phone:
+  value: +64 4 472 0432
+  note: From the old donation receipt; confirm with NZFFA.
+membership.fax:
+  value: +64 4 473 6904
+  note: From the old donation receipt; confirm with NZFFA, or leave blank if the fax has gone.
+membership.tax_label:
+  value: "GST#"
+membership.tax_number:
+  value: 13-843-503
+membership.charity_statement:
+  value: NZFFA is a charity registered with the Charities Section of the Department of Internal Affairs and this receipt may be used to claim a tax rebate.
+  note: The old receipt's wording. The Charities Section is now Charities Services; decide with NZFFA whether to update it and add the registration number.
+membership.logo_url:
+  value: https://www.nzffa.org.nz/images/nzffa-logo.gif
+  note: The old forms used http://; check it still exists on the new site.
+membership.currency:
+  default: true
+membership.member_id_label:
+  value: Membership ID
+  note: Dean, 2026-12-16. The old subjects said "NZFFA ID", the bodies "Membership ID".
+
+# --- Groups -----------------------------------------------------------------
+membership.secretary_group_id:
+  value: 219
+membership.roles_group_id:
+  decide: Create the "Member roles" group (groups.yml) and set its id.
+membership.members_group_id:
+  value: 232
+  note: Full Membership; every active member is in it. Branches, action groups and the marketplace move below it at cutover (groups.yml).
+membership.newsletter_group_id:
+  value: 211
+membership.non_members_group_id:
+  value: 255
+  note: Small-scale forest growers newsletter. Rename it generically if NZFFA wants.
+membership.past_members_group_id:
+  from: nzffa.past_members_group_id
+  note: 237.
+membership.non_renewed_members_group_id:
+  from: nzffa.non_renewed_members_group_id
+membership.resigned_group_id:
+  from: nzffa.resigned_members_group_id
+membership.group_roles:
+  value: |
+    secretary = 219
+    president = 216
+    councillor = 203
+    newsletter_editor = 214
+    treasurer = 220
+  note: Dean, 2026-12-16. Check the ids against the database (checks.sql).
+
+# --- Pricing ----------------------------------------------------------------
+membership.special_cases:
+  value: |
+    Life member = 107
+    Branch life member = 101
+    Paid branch life member = 111
+    Complimentary magazine = 102
+    Direct debit = 204
+    Options only = 900
+    Olsens = 110
+  note: Generic names for NZFFA's codes. Decide the wording with NZFFA, especially "Olsens".
+membership.pricing.life_member_codes:
+  value: "107 101"
+membership.pricing.main_group_levy_waived_codes:
+  value: "111"
+membership.pricing.group_levies_waived_codes:
+  value: ""
+  note: Only for organisations without main groups.
+membership.surcharge_percent:
+  decide: The old site charged 2.3% on every card payment. Check against NZFFA's current card fees and NZ surcharge law at cutover.
+membership.surcharge_account_code:
+  value: 6-1180
+membership.financial_year_end:
+  default: true
+  note: The old code's year was the calendar year.
+
+# --- Features ---------------------------------------------------------------
+membership.features.levels?:
+  value: "true"
+  note: Forest sizes 0-10, 11-40 and 41+ hectares (levels.yml).
+membership.features.main_group?:
+  value: "true"
+membership.main_group_label:
+  value: main branch
+membership.subscription_groups.tracking_category:
+  decide: One Xero tracking category for all group levies and the admin levy. Create it in Xero, or keep "Branch" and add the action groups and FFT as options (Xero allows 2 categories of 100 options).
+membership.features.subscription_on_details?:
+  default: true
+membership.after_signup_path:
+  value: ""
+  note: Blank sends new readers to their details page, as NZFFA's old page did.
+membership.features.magazine?:
+  value: "true"
+membership.magazine.name:
+  value: NZ Tree Grower
+membership.magazine.member_pricing:
+  value: tier
+  note: Members chose a delivery location (New Zealand, Australia, everywhere else) and a number of copies; tiers are in levels.yml.
+membership.magazine.member_price:
+  value: ""
+membership.magazine.member_account_code:
+  value: ""
+membership.magazine.member_advance_account_code:
+  value: ""
+membership.magazine.free_for_life_members?:
+  default: true
+  note: Check against the old pricing for life members before cutover.
+membership.magazine.without_membership?:
+  decide: The old casual members could take the magazine alone (Xero 4-3500). Casual membership is gone; decide whether magazine-only subscriptions stay.
+membership.features.donations?:
+  value: "true"
+membership.donations.fund_name:
+  value: Research Fund
+membership.donations.account_code:
+  value: 4-2030
+membership.donations.signatory:
+  decide: The old receipt showed the treasurer's signature image with no lines under it. Name, title and organisation lines to use.
+membership.donations.signature_url:
+  decide: The old image was http://nzffa.org.nz/images/admin/signature_treasurer.jpg; check it's the current treasurer's.
+
+# --- Reports and email ------------------------------------------------------
+membership.reports.group_columns:
+  value: |
+    indigenous_group_member = 209
+membership.reports.newsletter_group_id:
+  value: 211
+membership.reports.newsletter_target_group_ids:
+  value: 232, 237, 255
+membership.placeholder_email_domain:
+  value: nzffa.org.nz
+
+# --- Xero -------------------------------------------------------------------
+membership.xero.invoices_since:
+  value: "2020-01-01"
+  note: The old code's hard-coded cut-off.
+
+# --- Other gems -------------------------------------------------------------
+marketplace.member_group_ids:
+  value: 229
+  note: Farm Forestry Timbers marketplace group; a subscription group below 232.
+reader.layout:
+  decide: The layout the old site used for reader forms.
