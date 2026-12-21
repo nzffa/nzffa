@@ -39,9 +39,15 @@ membership.phone:
 membership.fax:
   value: +64 4 473 6904
   note: From the old donation receipt; confirm with NZFFA, or leave blank if the fax has gone.
+membership.payment_provider:
+  value: windcave
+  note: The radiant_windcave extension (Windcave's REST API, replacing PxPay 1.0). Its own windcave.test_mode? stays off on the live site.
 membership.direct_credit_note:
   default: "For Direct Crediting - Account No. %{account} - give your %{member_id_label} and name for reference:"
-  note: The old print's wording, word for word with member_id_label "Membership ID" (members' numbers named by that setting: Dean, 21 December 2026).
+  note: >-
+    The old print's wording, word for word with member_id_label "Membership
+    ID" (members' numbers named by that setting, as Dean decided on 21
+    December 2026).
 membership.tax_label:
   value: "GST#"
 membership.tax_name:
