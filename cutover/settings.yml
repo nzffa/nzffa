@@ -150,6 +150,12 @@ membership.print_notes:
     107 = As you are a Life Member of NZFFA, your base subscription is paid by the association. However, you are welcome to purchase any of the Optional Additional items below:
     110 = The invoice for your subscription will be sent directly to PF Olsen's head office. For your information, the preceding were paid last year on your behalf. The following are further subscription options that you may select - please contact NZFFA National Office to amend the invoice
   note: The old printed account's notes for these special cases, each now one line. Check them with NZFFA.
+membership.marketplace_listing_path:
+  value: /adverts/edit_company_listing
+  note: >-
+    The old success page's "Please update your Farm Forestry Timbers
+    Marketplace Listing" link. Change it if the marketplace gem's listing
+    page gets another address.
 membership.help_path:
   value: ""
   note: NZFFA's subscription form had no Help link.

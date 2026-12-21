@@ -57,3 +57,6 @@ en:
     print:
       # The old printed account's total for overseas magazine subscriptions.
       total_tax_free: "NZ Dollar Total"
+    orders:
+      # The old page after paying online.
+      update_listing: "Please update your %{group} Marketplace Listing"
