@@ -26,6 +26,7 @@ class MembershipController < MarketplaceController
         redirect_to REGISTER_PATH and return
       else
         params[:reader][:email] = params[:reader].delete(:pdnlb)
+        params[:reader] = Reader.own_fields(params[:reader])
       end
       if !current_reader
         # new member
@@ -72,6 +73,7 @@ class MembershipController < MarketplaceController
         redirect_to REGISTER_PATH and return
       else
         params[:reader][:email] = params[:reader].delete(:pdnlb)
+        params[:reader] = Reader.own_fields(params[:reader])
       end
 
       @reader.update_attributes(params[:reader])

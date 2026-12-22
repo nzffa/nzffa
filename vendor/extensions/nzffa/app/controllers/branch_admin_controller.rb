@@ -1,4 +1,11 @@
 class BranchAdminController < MarketplaceController
+  # What the edit form offers. Anything else a form sends is dropped: a branch
+  # can't set a member's password, or put them in any other group.
+  EDITABLE_FIELDS = %w[forename surname nickname email phone mobile notes
+                       post_line1 post_line2 post_city post_province post_country postcode
+                       receive_fft_newsletter receive_nzffa_members_newsletter receive_small_scale_forest_grower_newsletter
+                       is_newsletter_editor is_councillor is_president]
+
   before_filter :require_branch_secretary
   before_filter :set_group
   radiant_layout { |c| Radiant::Config['reader.layout'] }
@@ -62,7 +69,7 @@ class BranchAdminController < MarketplaceController
 
   def update
     @reader = Reader.find_by_nzffa_membership_id(params[:nzffa_membership_id])
-    @reader.attributes = params[:reader]
+    @reader.attributes = (params[:reader] || {}).dup.delete_if { |field, value| !EDITABLE_FIELDS.include?(field.to_s) }
     if @reader.save(false)
       flash[:notice] = 'Updated member'
       redirect_to branch_admin_path(params[:group_id])
