@@ -161,6 +161,23 @@ manager's engine has them).
       the group blank.
     - Try a registration paid online before opening the next conference.
 
+12. Snippets, stylesheets and page extras. All keep their old tables and
+    columns, so the content is there as soon as the gems are; copy and run
+    the migrations of those that have them.
+    - `radiant_snippets`: nothing else to do.
+    - `radiant_sheets`: check 13 lists the stylesheets and scripts that use
+      a filter. Sass and SCSS need the `sass-embedded` gem in the site's
+      Gemfile, and any Compass mixins replaced, as Compass is gone. Put the
+      compiled JavaScript in place of any CoffeeScript.
+    - `radiant_page_parts`, then `radiant_relations`, which needs it. Look
+      at the pages from check 14 that use `r:related_pages` with `order`:
+      the pages are now sorted, where the old site ignored the order.
+    - `radiant_scheduler`: pages keep their "Appears on" and "Expires on"
+      dates.
+    - The tags of the old grandchildren, date, id and find-by-id
+      extensions are in Radiant itself now, so those gems go.
+      `r:find id="..."` now shows published pages only.
+
 ## 4. After cutover
 
 - The office signs in to Xero once from the Xero admin page: the
