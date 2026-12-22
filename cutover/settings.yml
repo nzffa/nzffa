@@ -205,6 +205,11 @@ membership.placeholder_email_domain:
   value: nzffa.org.nz
 
 # --- Xero -------------------------------------------------------------------
+membership.xero.payment_methods:
+  value: |-
+    1-1000 = Direct Debit
+    1-1180 = Cheque
+  note: One bank account per line. Any other counts as Credit Card, as before.
 membership.xero.invoices_since:
   value: "2020-01-01"
   note: The old code's hard-coded cut-off.
@@ -213,5 +218,59 @@ membership.xero.invoices_since:
 marketplace.member_group_ids:
   value: 229
   note: Farm Forestry Timbers marketplace group; a subscription group below 232.
+marketplace.current_subscription?:
+  value: "true"
+  note: As NZFFA's own copy of the old marketplace asked.
+marketplace.layout:
+  value: fft
+  note: Named in the old code.
+marketplace.browse_menu?:
+  value: "true"
+marketplace.members_path:
+  value: /specialty-timber-market/participate/membership
+  note: Where the old code sent members after they saved their company listing.
+marketplace.join_path:
+  decide: The page about joining, linked above the adverts for visitors. Blank leaves the link out.
+conference.root_group_id:
+  from: conference.root_group_id
+  note: Blank it if there's no conference on at the time.
+conference.ask_flight_info_for_pickup:
+  from: conference.ask_flight_info_for_pickup
+  note: The old form asked if this was set to anything, "false" included.
+conference.receipt_title:
+  value: Conference subscription acknowledgement / Tax Invoice
+conference.receipt_total_label:
+  value: "GST Inclusive Total:"
+conference.receipt_name:
+  value: New Zealand Farm Forestry Association (Inc)
+conference.receipt_postal_address:
+  value: |-
+    National Office
+    PO Box 10349
+    The Terrace
+    Wellington 6143
+    New Zealand
+conference.receipt_phone:
+  value: +64 4 472 0432
+conference.receipt_fax:
+  value: +64 4 473 6904
+conference.receipt_email:
+  value: admin@nzffa.org.nz
+conference.receipt_website:
+  value: www.nzffa.org.nz
+conference.receipt_tax_label:
+  value: "GST#"
+conference.receipt_tax_number:
+  decide: >-
+    The last conference's was 76-367-043. Branches run the conferences, so
+    confirm it for each one. Blank uses NZFFA's own
+    (membership.tax_number).
+conference.receipt_label_hotel:
+  from: conference.receipt_label_hotel
+conference.receipt_label_flight_pickup:
+  from: conference.receipt_label_flight_pickup
+forum.name:
+  value: NZFFA Archives
+  note: Shown in the forum's headings and links. The old menu link said just "Archives".
 reader.layout:
   decide: The layout the old site used for reader forms.

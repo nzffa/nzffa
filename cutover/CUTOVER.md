@@ -50,7 +50,7 @@ manager's engine has them).
 
 ## 2. The server
 
-- Install libvips for readers' photos (`apt install libvips42`, or
+- Install libvips for readers' photos and forum pictures (`apt install libvips42`, or
   `libvips42t64` on newer Ubuntu).
 - The site's Gemfile includes `radiant_windcave` (the payment provider
   extension); `settings.yml` chooses it in `membership.payment_provider`.
@@ -106,6 +106,60 @@ manager's engine has them).
    `nzffa-address` → `org-address` and `nzffa-contact-details` →
    `org-contact-details`.
 7. Set `reader.layout`.
+8. The forum (gem `radiant_forum`):
+   - Copy and run its migration. The old tables and their rows stay.
+   - Copy the old server's `shared/post_attachments` folder across and run
+     `rake "radiant_forum:import_files[/path/to/post_attachments]"`. Look at
+     the files it lists as missing.
+   - The settings keep their old names. Set `forum.layout`, and check that
+     layout has `<r:forum_css />`, `<r:forum_js />` and `<r:content />`.
+   - `locales/en.yml` here has NZFFA's "Archives" wording for it.
+   - New: a category with groups can email its new posts to them. It's off
+     until ticked on the category's edit page. Links in the emails need
+     `site.host`, and the sender is `email.address`. Before ticking any, set
+     up a queue that keeps its jobs through a restart, such as Solid Queue:
+     Rails' default forgets emails it hasn't sent.
+   - Leave out the site's own `forums/show.html.haml`: the gem now shows a
+     category's description that way itself.
+9. Limited files (gem `radiant_downloads`, after the assets and reader gems).
+   The old site's downloads become assets:
+   - Count the rows of the old `downloads` table. If there are none, just
+     copy and run the gem's migration.
+   - Otherwise keep that table, and the `permissions` rows whose
+     `permitted_type` is "Download". Copy the old server's
+     `secure_downloads` folder to a private place, not `public`, and run
+     `rake "radiant_downloads:import_files[/path/to/secure_downloads]"`.
+     Look at the files it lists as missing. Old `/downloads/12` addresses
+     and the `r:download` tags keep working.
+   - The old nginx rule for `/secure_downloads/` isn't needed.
+   - New: whoever uploads a file can limit it to groups. It's open to anyone
+     unless they do, on a group's own pages too.
+10. The marketplace (gem `radiant_marketplace`, after the reader gem):
+    - Copy and run its migration. The old `adverts` table and its rows stay.
+    - Copy the old server's `public/attachments/images` folder across and
+      run `rake "radiant_marketplace:import_pictures[/path/to/images]"`.
+      Look at the pictures it lists as missing.
+    - Only members with a current subscription may advertise, as on the live
+      site: `marketplace.current_subscription?` in `settings.yml`.
+    - In cron, `radiant:extensions:marketplace:email_warnings` becomes
+      `radiant_marketplace:email_warnings`, once a day. Its links need
+      `site.host`, and the sender is `email.address`.
+    - Pages with their own script for the old marketplace's select boxes or
+      search no longer need it.
+11. The conference (gem `radiant_conference`, after the membership manager):
+    - Copy and run its migration. The old `conference_subscriptions` table,
+      its rows and the groups' prices stay.
+    - The conference group must stay a top group, with no parent
+      (`groups.yml` leaves it out of the move).
+    - Registrars stay the reader ids in the conference page's
+      `registrar_access_reader_ids` field, and that page must be the
+      conference group's home page. Published, it also takes secretaries on
+      to the member search after they register someone.
+    - `conference.root_group_id` and the receipt's details are in
+      `settings.yml`. Confirm the GST number for each conference, as
+      branches have run them. If there's no conference at the time, leave
+      the group blank.
+    - Try a registration paid online before opening the next conference.
 
 ## 4. After cutover
 
@@ -120,7 +174,8 @@ manager's engine has them).
 - Check the layouts from check 10: inside a nested layout, `r:layout`,
   `r:if_layout`, `r:unless_layout` and `r:body` now name the page's own
   layout. Haml layouts and parts aren't supported yet.
-- Conference receipts: start the `conference.receipt_*` settings from
-  `RadiantConference::Receipt::NZFFA_SETTINGS`, and confirm the GST number
-  for each conference (branches have run them; the old receipt showed
-  76-367-043).
+- Files attached to posts in a forum with groups need signing in. Look at
+  the pages and messages from check 12, which use such files.
+- Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
+  `r:forum:posts:each` (check 12) list public forums' topics only. If
+  `forum.public?` is off, they show nothing.

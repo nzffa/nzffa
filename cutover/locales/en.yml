@@ -60,3 +60,42 @@ en:
     orders:
       # The old page after paying online.
       update_listing: "Please update your %{group} Marketplace Listing"
+  # The forum, which NZFFA uses as its archives (gem radiant_forum). Its
+  # name is the forum.name setting.
+  forum_extension:
+    add_comment: Add a post
+    add_reply: Add a post
+    comment_count:
+      zero: No posts yet
+      one: One post
+      other: "%{count} posts."
+    comments_closed: Posts closed.
+    comments: posts
+    confirm_remove_post: Delete discussion?
+    dashboard:
+      posts_and_comments: Your latest archives
+    edit_forum: Edit archive
+    edit_post: Edit archive
+    edit_your_post: edit your archive
+    forums: Archive categories
+    forum_configuration: Archive settings
+    forums_heading: Archive categories
+    forums_introduction: These are the broad filing areas we use to organise the archives. You can also see lists of <a href="/forum/topics">all the latest topics</a> or <a href="/forum/posts">posts</a> across all these categories.
+    latest_posts: Latest archives
+    latest_posts_description: Topics and replies from across the archive in descending date order.
+    new_comment_from: Post from
+    new_topic_from: Topic from
+    new_forum: New Archive
+    new_reply_to: New post
+    new_reply_from: New post from
+    new_topic: Start archive
+    no_posts: The archive is empty.
+    posts_heading: Search the archives
+    remove_post: delete post
+    search_form:
+      forum_label: In this archive category
+      minimal_query_label: Archives search
+    search_header: Archives Search
+    start_topic: Start a new archive
+    topics_and_posts: Topics and archives
+    topics_introduction: This is a list of all the NZFFA Archives, with the most recently updated first. You can also see a more organised list of <a href="/forum/forums">archive categories</a> or  <a href="/forum/posts">search</a> for particular posts and people.
