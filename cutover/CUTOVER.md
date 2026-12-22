@@ -177,6 +177,13 @@ manager's engine has them).
     - The tags of the old grandchildren, date, id and find-by-id
       extensions are in Radiant itself now, so those gems go.
       `r:find id="..."` now shows published pages only.
+    - `radiant_navigation_tags` (`r:nav`) and `radiant_html_tags` (`r:h1`,
+      `r:ul` and the like). With both, `r:nav` is the menu, as before.
+    - Branch admins can't add or change Radius tags on their pages
+      (`radiant_page_reader_group_permissions`). Tags already in a page stay,
+      and only an administrator or designer can change them. Move what a
+      branch's pages need into the layout, or into a part of a page above
+      that the layout shows with `r:content part="..." inherit="true"`.
 
 ## 4. After cutover
 
@@ -189,8 +196,7 @@ manager's engine has them).
   over.
 - Reword messages and pages that mention Gravatar (check 11).
 - Check the layouts from check 10: inside a nested layout, `r:layout`,
-  `r:if_layout`, `r:unless_layout` and `r:body` now name the page's own
-  layout. Haml layouts and parts aren't supported yet.
+  `r:if_layout` and `r:unless_layout` now name the page's own layout. Haml layouts and parts aren't supported yet.
 - Files attached to posts in a forum with groups need signing in. Look at
   the pages and messages from check 12, which use such files.
 - Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
