@@ -48,7 +48,7 @@ class MembershipController < MarketplaceController
           @reader.activated_at = DateTime.now
           update_newsletter_preference
           @reader.save!
-          flash[:notice] = "Registration of #{@reader.name} was succesful."
+          flash[:notice] = "Registration of #{ERB::Util.h(@reader.name)} was succesful."
           # TODO: untie this from conference extension;
           redirect_to '/conference_subscriptions/invite/'
         else

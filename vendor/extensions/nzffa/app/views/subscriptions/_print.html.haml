@@ -40,19 +40,19 @@
     %tr
       %td.envelope-window
         %h2
-          =simple_format [@reader.name, @reader.postal_address.to_s].flatten.join("\n")
+          =simple_format h([@reader.name, @reader.postal_address.to_s].flatten.join("\n"))
       %td.member-details
         Membership id:
         #{@reader.nzffa_membership_id}
 
         %br
         Telephone:
-        =@reader.phone
+        =h(@reader.phone)
         %br
 
         -if @reader.has_real_email_address?
           Email:
-          =@reader.email
+          =h(@reader.email)
         -else
           Please provide email address
           =text_field_tag :email_address

@@ -26,7 +26,7 @@
       -@xero_sync.xero_order_syncs.each do |sync|
         %tr
           %td=link_to sync.order.id, admin_order_path(sync.order)
-          %td=sync.order.reader.name
+          %td=h(sync.order.reader.name)
           %td=sync.order.calculate_amount
           %td=sync.order.created_at.to_date
           %td=link_to sync.xero_invoice_id, "https://go.xero.com/AccountsReceivable/View.aspx?InvoiceID=#{sync.xero_invoice_id}"

@@ -15,7 +15,7 @@
         %tr
           %td.name=link_to(order.id, admin_order_path(order))
           %td=order.subscription.id if order.subscription
-          %td=order.reader.name if order.reader
+          %td=h(order.reader.name) if order.reader
           %td=number_to_currency(order.amount)
           %td
             -if order.created_at

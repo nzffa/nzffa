@@ -10,5 +10,5 @@
 
 %p Copy and Paste the text below into the BCC field of a new email
 
-%p=@readers.map{|r| "\"#{r.name}\" &lt;#{r.email}&gt;"}.join(', ')
+%p=@readers.map{|r| "\"#{h(r.name)}\" &lt;#{h(r.email)}&gt;"}.join(', ')
 

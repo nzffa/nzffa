@@ -1,4 +1,4 @@
-%p Dear #{@reader_params[:forename]} #{@reader_params[:surname]},
+%p Dear #{h(@reader_params[:forename])} #{h(@reader_params[:surname])},
 
 %p Thanks for registering on the NZFFA Website.
 
@@ -7,6 +7,6 @@
 
 %p For your reference you can login by clicking here: #{link_to(login_url, login_url)}
 
-%p Your email address is: #{@reader_params[:email]} and your password is: #{@reader_params[:password]}
+%p Your email address is: #{h(@reader_params[:email])} and your password is: #{h(@reader_params[:password])}
 
 %p Thank you.
