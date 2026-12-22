@@ -28,7 +28,7 @@ GIT
 
 GIT
   remote: https://github.com/jomz/radiant-reader-extension.git
-  revision: 2558b51712565dbcd3e61f96f820cc99bd233986
+  revision: fdc8772967e3315df4ca0a81c1a89ca209018ed3
   branch: with_rails_lts
   specs:
     radiant-reader-extension (3.0.38)
@@ -103,7 +103,7 @@ GIT
 
 GIT
   remote: https://github.com/nzffa/radiant-forum-extension.git
-  revision: 551860016c44264981f9e3e752cf814528165fa2
+  revision: 8dee132923050c7b7b7cb8fbad27d1a7684b42ee
   branch: wackamole
   specs:
     radiant-forum-extension (3.0.6)
@@ -112,13 +112,13 @@ GIT
 
 GIT
   remote: https://github.com/nzffa/radiant-nzffa_conference-extension.git
-  revision: 5816f7efcf1b966993efab08caa41e4841416792
+  revision: 212b58a7aa07349194e0dc2ccbebbadcd5809fad
   specs:
     radiant-conference-extension (1.0.0)
 
 GIT
   remote: https://github.com/nzffa/radiant-nzffa_marketplace-extension.git
-  revision: 97b8a7f3adcc37319b7edecd22f8ba741f6ec9fd
+  revision: ab2783d27615f8d73bc2d400cb520172eb8d719c
   specs:
     radiant-marketplace-extension (1.0.1)
       spreadsheet
