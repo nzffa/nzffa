@@ -142,6 +142,8 @@ membership.main_group_label:
   value: main branch
 membership.subscription_groups.tracking_category:
   decide: One Xero tracking category for all group levies and the admin levy. Create it in Xero, or keep "Branch" and add the action groups and FFT as options (Xero allows 2 categories of 100 options).
+membership.features.group_friends?:
+  decide: Whether groups can have friends. If so, turn it on, then add a friends group from each group's page.
 membership.features.subscription_on_details?:
   default: true
 membership.after_signup_path:
