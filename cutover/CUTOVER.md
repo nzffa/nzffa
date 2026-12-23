@@ -166,6 +166,11 @@ manager's engine has them).
 12. Membership tags and the yearly reminder:
     - Set `membership.group_lists` before opening the pages from check 15
       that use `r:branches` or `r:branch`.
+    - Branch admins are now group admins. Run `group_admin.sql`, one line at
+      a time, on the new site only, then check 16 again: it should find
+      nothing. Sign in as a group admin who isn't the
+      secretary and open their group's page. `/branch_admin/` addresses still
+      work and go to `/group_admin/`.
     - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
       November) becomes `radiant_membership_manager:renewal_reminders:send`.
       Run `...:list` first to see who would get it. The old
@@ -195,10 +200,10 @@ manager's engine has them).
     - `radiant_direct_link`: leave `dev.host` blank until the site has a dev
       address, then set it. Unpublished pages are plain text without one, and
       link there with one.
-    - Branch admins can't add or change Radius tags on their pages
+    - Group admins can't add or change Radius tags on their pages
       (`radiant_page_reader_group_permissions`). Tags already in a page stay,
       and only an administrator or designer can change them. Move what a
-      branch's pages need into the layout, or into a part of a page above
+      group's pages need into the layout, or into a part of a page above
       that the layout shows with `r:content part="..." inherit="true"`.
 
 ## 4. After cutover
