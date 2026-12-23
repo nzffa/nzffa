@@ -106,6 +106,8 @@ manager's engine has them).
    `nzffa-address` → `org-address` and `nzffa-contact-details` →
    `org-contact-details`.
 7. Set `reader.layout`.
+   Check that `reader.allow_registration?` is on and the activation message
+   came across: the registration page says it isn't open without them.
 8. The forum (gem `radiant_forum`):
    - Copy and run its migration. The old tables and their rows stay.
    - Copy the old server's `shared/post_attachments` folder across and run
