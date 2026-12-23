@@ -179,6 +179,8 @@ manager's engine has them).
       `r:find id="..."` now shows published pages only.
     - `radiant_navigation_tags` (`r:nav`) and `radiant_html_tags` (`r:h1`,
       `r:ul` and the like). With both, `r:nav` is the menu, as before.
+    - `radiant_direct_link`: set `dev.host` if the site has a dev address.
+      Links to unpublished pages go there.
     - Branch admins can't add or change Radius tags on their pages
       (`radiant_page_reader_group_permissions`). Tags already in a page stay,
       and only an administrator or designer can change them. Move what a
