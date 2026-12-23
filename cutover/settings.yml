@@ -96,7 +96,12 @@ membership.group_roles:
     councillor = 203
     newsletter_editor = 214
     treasurer = 220
-  note: Dean, 2026-12-16. Check the ids against the database (checks.sql).
+  note: Dean, 2026-12-16. Check the ids against the database (checks.sql). Each also names a page tag, such as r:secretary.
+membership.group_lists:
+  decide: >-
+    "branches = " and the id in the old nzffa.branches_group_id setting, for
+    r:branches and r:branch on pages. Add a line such as "action_groups = 1"
+    for tags for other groups.
 
 # --- Pricing ----------------------------------------------------------------
 membership.special_cases:

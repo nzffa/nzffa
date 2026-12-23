@@ -161,7 +161,18 @@ manager's engine has them).
       the group blank.
     - Try a registration paid online before opening the next conference.
 
-12. Snippets, stylesheets and page extras. All keep their old tables and
+12. Membership tags and the yearly reminder:
+    - Set `membership.group_lists` before opening the pages from check 15
+      that use `r:branches` or `r:branch`.
+    - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
+      November) becomes `radiant_membership_manager:renewal_reminders:send`.
+      Run `...:list` first to see who would get it. The old
+      one was sent only if the server ran the schedule; ask the server's
+      administrator.
+    - `r:cache` (fragment_cacher), `r:config:setting` (settings) and the
+      ReaderPage type have no Rails 8 version yet. Check 15 shows whether
+      the site uses them.
+13. Snippets, stylesheets and page extras. All keep their old tables and
     columns, so the content is there as soon as the gems are; copy and run
     the migrations of those that have them.
     - `radiant_snippets`: nothing else to do.
