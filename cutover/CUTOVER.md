@@ -223,3 +223,22 @@ manager's engine has them).
 - Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
   `r:forum:posts:each` (check 12) list public forums' topics only. If
   `forum.public?` is off, they show nothing.
+
+## 5. Last: rewrite the admin help pages
+
+The help pages under Admin Help describe the old site, so rewrite them once
+everything above is settled. The membership manager's manual
+(`docs/manual.md` in its repository) explains the rules and can be linked to
+or copied from.
+
+- **Pages to rewrite:** list every page below NZFFA's Admin Help page on its
+  final copy. Specialty Timbers NZ's list, in its own CUTOVER.md, is a guide,
+  as many of its help pages came from NZFFA.
+- **Changed most:** group admins (was branch admins) and officer roles,
+  friends, newsletters written by group admins from a page, the unsubscribe
+  link, conference setup, levies and fees in Settings, the Xero page, renewal
+  reminders, CKEditor 5, and tags (Available Tags in the page editor).
+- **Pictures** show the old admin screens, so they need taking again.
+- **Leave out** what's gone, such as `r:search` and the old rake tasks' names.
+- Links to a help page break if its address changes: keep the address, or
+  redirect it.
