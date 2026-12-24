@@ -205,6 +205,30 @@ manager's engine has them).
       and only an administrator or designer can change them. Move what a
       group's pages need into the layout, or into a part of a page above
       that the layout shows with `r:content part="..." inherit="true"`.
+14. Tags under their old names. They still work, so this can wait until the site
+    has settled, but do it before a Radiant release drops them. Check 17
+    lists where they are.
+    NZFFA's pages haven't been checked yet: there's no copy of its database.
+    - Change them with Find/Replace, under Content in the admin, after a
+      backup, as it has no undo. Then run check 17 again.
+
+      | Old name | Use instead |
+      |---|---|
+      | `r:url` | `r:path` |
+      | `r:if_url`, `r:unless_url` | `r:if_path`, `r:unless_path` |
+      | `r:navigation urls="..."`, and `r:url` in it | `paths="..."`, `r:path` |
+      | `r:comment` | `r:hide` (with the forum, `r:comment` shows a comment) |
+      | `r:meta`, `r:rfc1123_date` | `r:field`, `r:date format="rfc1123"` |
+      | `r:assets:link`, `r:assets:image` and the like | `r:asset:link`, `r:asset:image` |
+      | `r:truncate`, `r:recipient:edit_url` | `r:truncated`, `r:recipient:edit_preferences_url` |
+      | `r:tbdoy` | `r:tbody` |
+
+    - Inside `r:assets:each`, `r:url` is the file's address, not the page's.
+      Change it to `r:asset:url` there: `r:path` would link to the page.
+      Leave `r:assets:each` itself, which isn't an old name.
+    - `r:navigation` with `urls` needs Radiant's fix for it (radiant/radiant#515).
+    - `lib/tasks/pests.rake`, which imported the pest pages in 2009, uses
+      `Page.find_by_url`, which fails on Rails 8. Leave it out of the new site.
 
 ## 4. After cutover
 

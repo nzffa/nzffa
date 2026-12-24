@@ -138,3 +138,14 @@ UNION ALL
 SELECT 'snippet', id, name FROM snippets WHERE LOWER(content) LIKE '%branch\_admin%' OR LOWER(content) LIKE '%branch admin%'
 UNION ALL
 SELECT 'message', id, subject FROM messages WHERE LOWER(body) LIKE '%branch\_admin%' OR LOWER(body) LIKE '%branch admin%';
+
+-- 17. Everything with a tag under its old name (CUTOVER.md, section 3). The
+--     last column marks parts with r:url inside a list of assets, where it's
+--     the file's address: look at those by hand.
+SELECT 'page part' AS kind, page_id AS id, name, content LIKE '%<r:assets:%' AND content LIKE '%<r:url%' AS by_hand FROM page_parts WHERE content REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]'
+UNION ALL
+SELECT 'layout', id, name, content LIKE '%<r:assets:%' AND content LIKE '%<r:url%' FROM layouts WHERE content REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]'
+UNION ALL
+SELECT 'snippet', id, name, content LIKE '%<r:assets:%' AND content LIKE '%<r:url%' FROM snippets WHERE content REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]'
+UNION ALL
+SELECT 'message', id, subject, body LIKE '%<r:assets:%' AND body LIKE '%<r:url%' FROM messages WHERE body REGEXP '<r:(url|if_url|unless_url|navigation[^>]* urls|comment|meta|rfc1123_date|tbdoy|truncate|recipient:edit_url|assets:(top_padding|width|height|caption|asset_file_name|asset_content_type|asset_file_size|id|filename|image|flash|thumbnail|url|link|extension|if_content_type|page:title|page:url|title))[ :=/>]';
