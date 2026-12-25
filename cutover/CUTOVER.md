@@ -106,6 +106,17 @@ manager's engine has them).
    `nzffa-address` → `org-address` and `nzffa-contact-details` →
    `org-contact-details`.
 7. Set `reader.layout`.
+   There's one form or page for each job now (26 December 2026):
+   registration is `/become-a-member`, the account page `/account`, contact
+   details `/account/edit_profile`, and the email address and password
+   `/account/preferences`. The old `/membership/register`,
+   `/membership/details` and `/membership/update` go to them, so links in
+   pages still work.
+   Look in the layouts and snippets for `r:if_path` with `details`,
+   `update` or `register`, and use `account`, `edit_profile` or
+   `become-a-member` instead (`r:path` gives only the last part). The
+   layout needs `<r:content part="signals"/>` for messages such as "Your
+   account has been updated" to show.
    Check that `reader.allow_registration?` is on and the activation message
    came across: the registration page says it isn't open without them.
 8. The forum (gem `radiant_forum`):

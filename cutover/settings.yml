@@ -148,7 +148,7 @@ membership.features.subscription_on_details?:
   default: true
 membership.after_signup_path:
   value: ""
-  note: Blank sends new readers to their details page, as NZFFA's old page did.
+  note: Blank sends new readers to the page that says to check for the activation email.
 membership.print_notes:
   value: |
     204 = Pay for Additional Options separately from the Direct Debit or contact us to change the amount
@@ -281,3 +281,9 @@ forum.name:
   note: Shown in the forum's headings and links. The old menu link said just "Archives".
 reader.layout:
   decide: The layout the old site used for reader forms.
+reader.default_country:
+  value: New Zealand
+  note: Chosen already in the list of countries on the registration and contact details forms.
+reader.show_nicknames?:
+  default: true
+  note: Off, so the forms don't ask for a nickname. The old membership forms didn't.
