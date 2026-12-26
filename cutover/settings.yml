@@ -39,6 +39,15 @@ membership.phone:
 membership.fax:
   value: +64 4 473 6904
   note: From the old donation receipt; confirm with NZFFA, or leave blank if the fax has gone.
+membership.take_payments?:
+  value: "true"
+  note: Members choose their subscription and pay on the website, as before.
+membership.new_members_need_approval?:
+  value: "false"
+  note: Paying makes someone a member, as before.
+membership.rules_path:
+  value: ""
+  note: The page of rules people agree to when they join, if NZFFA wants one.
 membership.payment_provider:
   value: windcave
   note: The radiant_windcave extension (Windcave's REST API, replacing PxPay 1.0). Its own windcave.test_mode? stays off on the live site.
@@ -81,7 +90,7 @@ membership.newsletter_group_id:
   value: 211
 membership.non_members_group_id:
   value: 255
-  note: Small-scale forest growers newsletter. Rename it generically if NZFFA wants.
+  note: The small-scale forest growers newsletter group, which registered.rb renames Registered (Dean, 26 December 2026).
 membership.past_members_group_id:
   from: nzffa.past_members_group_id
   note: 237.
@@ -148,7 +157,7 @@ membership.features.subscription_on_details?:
   default: true
 membership.after_signup_path:
   value: ""
-  note: Blank sends new readers to the page that says to check for the activation email.
+  note: Blank takes new readers to their account page, which asks them to confirm their email address.
 membership.print_notes:
   value: |
     204 = Pay for Additional Options separately from the Direct Debit or contact us to change the amount
@@ -281,6 +290,11 @@ forum.name:
   note: Shown in the forum's headings and links. The old menu link said just "Archives".
 reader.layout:
   decide: The layout the old site used for reader forms.
+reader.require_confirmation?:
+  value: "true"
+  note: >-
+    New readers confirm their email address before they get newsletters or
+    apply to join. Check what the live site has.
 reader.default_country:
   value: New Zealand
   note: Chosen already in the list of countries on the registration and contact details forms.

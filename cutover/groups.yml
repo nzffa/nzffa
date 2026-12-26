@@ -23,7 +23,7 @@ create:
 
 stay_outside_members:
   - 211  # national newsletter (the one opt-in)
-  - 255  # non-members (small-scale forest growers)
+  - 255  # becomes Registered: people with an account who aren't members yet (registered.rb)
   - 230  # FFT newsletter: no longer a newsletter (see CUTOVER.md)
   - 204  # direct debit
   - 237  # past members (status group)

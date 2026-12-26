@@ -5,10 +5,12 @@
 en:
   radiant_membership_manager:
     registration:
-      # The old registration page's wording.
-      intro: "Registration with NZFFA is free. Once registered you have many choices... sign up for free e-newsletters or choose from a range of subscription options."
-      # The old registration page's "So why register?" box. Check the
-      # prices in it before cutover.
+      # The old registration page's wording, changed as the newsletter box is on
+      # the form itself now.
+      intro: "Registration with NZFFA is free. Once registered, you can become a member and choose from a range of subscription options."
+      # The old registration page's "So why register?" box. Before cutover,
+      # check the prices in it, and its words about the Farm Forestry Timbers
+      # newsletter, which people can't choose now.
       about_html: |
         <h3>Registration</h3>
         <p>So why register?&nbsp;Well, you don&#39;t have to be a member to receive benefits from&nbsp;NZFFA. Register and you can choose to subscribe to our free&nbsp;monthly&nbsp;e-newsletter, with all the latest grower events, news,&nbsp;information and forest growers levy funded projects. You can also subscribe to the Farm Forestry Timbers newsletter, a regular blog and snapshot of what&#39;s happening with locally grown&nbsp;specialty timbers and what they offer as a natural material.</p>

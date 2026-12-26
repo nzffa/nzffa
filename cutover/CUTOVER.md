@@ -10,6 +10,7 @@ everything that is NZFFA's own is in this folder.
 | `settings.yml` | every Radiant setting, with its value, the old setting it's copied from, or a decision still to make |
 | `levels.yml` | forest size levels, the admin levy, magazine tiers and subscription groups |
 | `groups.yml` | moves to the reader group tree |
+| `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's list of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib cutover/check_settings.rb` |
 
@@ -28,8 +29,10 @@ manager's engine has them).
      Check 3 shows whether the branches list the same admin account; then
      decide whether to keep that or always use the add-on's own accounts.
    - **Newsletter readers**: 230 (FFT newsletter) is no longer a
-     newsletter. Check 4 counts readers in 230 or 255 but not in 211;
-     decide whether to add them to 211.
+     newsletter. Check 4 counts readers in 230 or 255 but not in 211.
+     Settled 26 December 2026: they aren't added to 211, or to any
+     newsletter group. Show Dean the counts, including readers who haven't
+     confirmed their email address.
    - **Card surcharge**: the old site charged 2.3%. Check NZFFA's card
      fees and NZ surcharge law at the time.
    - **Page permissions under page subclasses** (check 8): the old site
@@ -93,7 +96,11 @@ manager's engine has them).
    - Drop the old `subscriptions_branches` and `action_groups_subscriptions`
      tables once `group_subscriptions` is checked against them.
 3. Apply `groups.yml` on the new site only (the old site needs today's tree).
-4. Apply `settings.yml` and `levels.yml`.
+4. Apply `settings.yml` and `levels.yml`. Then back up the database and run
+   `bin/rails runner cutover/registered.rb`, which shows the counts. Show them
+   to Dean, then run it again with `APPLY=1` in front. It renames group 255
+   Registered, makes it private and takes current members out of it. It adds
+   nobody to it, and sends no emails.
 5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
    membership pages' own wording). Carry over the site's own locale texts
    from `config/locales/en.yml`
@@ -107,14 +114,14 @@ manager's engine has them).
    `org-contact-details`.
 7. Set `reader.layout`.
    There's one form or page for each job now (26 December 2026):
-   registration is `/become-a-member`, the account page `/account`, contact
+   registration is `/account/register`, the account page `/account`, contact
    details `/account/edit_profile`, and the email address and password
-   `/account/preferences`. The old `/membership/register`,
+   `/account/preferences`. The old `/become-a-member`, `/membership/register`,
    `/membership/details` and `/membership/update` go to them, so links in
    pages still work.
    Look in the layouts and snippets for `r:if_path` with `details`,
    `update` or `register`, and use `account`, `edit_profile` or
-   `become-a-member` instead (`r:path` gives only the last part). The
+   `register` instead (`r:path` gives only the last part). The
    layout needs `<r:content part="signals"/>` for messages such as "Your
    account has been updated" to show.
    Check that `reader.allow_registration?` is on and the activation message

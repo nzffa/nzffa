@@ -33,8 +33,11 @@ WHERE ancestry IN (
   (SELECT `value` FROM config WHERE `key` = 'nzffa.action_groups_group_id'))
 GROUP BY admin_account;
 
--- 4. Newsletter decision: readers in 230 (FFT newsletter) or 255
---    (non-members) but not in 211 (the one newsletter).
+-- 4. Readers in 230 (FFT newsletter) or 255 (which becomes Registered) but
+--    not in 211 (the one newsletter). They stay out of it (Dean, 26 December
+--    2026). Then all readers, and those who haven't confirmed their email
+--    address, as registered.rb shows.
+SELECT COUNT(*) AS readers, SUM(activated_at IS NULL) AS unconfirmed FROM readers;
 SELECT COUNT(DISTINCT m.reader_id) AS in_230_or_255_not_211
 FROM memberships m
 WHERE m.group_id IN (230, 255)
