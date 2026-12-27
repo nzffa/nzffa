@@ -12,7 +12,7 @@ everything that is NZFFA's own is in this folder.
 | `groups.yml` | moves to the reader group tree |
 | `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
 | `checks.sql` | read-only checks on a copy of the old database |
-| `check_settings.rb` | checks `settings.yml` against the membership manager's list of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib cutover/check_settings.rb` |
+| `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 
 Still to come, as the port gets there: the Rails 8 site app itself (once
 Radiant settles how sites are made, radiant/radiant#466), and the import
@@ -57,6 +57,8 @@ manager's engine has them).
   `libvips42t64` on newer Ubuntu).
 - The site's Gemfile includes `radiant_windcave` (the payment provider
   extension); `settings.yml` chooses it in `membership.payment_provider`.
+- The Gemfile includes `radiant_xero` too, which sends orders to Xero and
+  marks them paid. Its tables are the old site's, kept.
 - Choose where uploads live (`config/storage.yml`): local disk on one
   server, or a cloud service.
 - Rails credentials (never in this repository):
@@ -189,6 +191,8 @@ manager's engine has them).
       nothing. Sign in as a group admin who isn't the
       secretary and open their group's page. `/branch_admin/` addresses still
       work and go to `/group_admin/`.
+    - In cron, `radiant:extensions:nzffa:synchronize_xero_payments` (Sundays,
+      7:02) becomes `radiant_xero:sync_payments`.
     - In cron, `radiant:extensions:nzffa:subscription_email_warnings` (14
       November) becomes `radiant_membership_manager:renewal_reminders:send`.
       Run `...:list` first to see who would get it. The old
