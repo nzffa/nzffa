@@ -130,13 +130,19 @@ manager's engine has them).
    Check that `reader.allow_registration?` is on and the activation message
    came across: the registration page says it isn't open without them.
 8. The forum (gem `radiant_forum`):
-   - Copy and run its migration. The old tables and their rows stay.
+   - Copy and run its migrations. The old tables and their rows stay, and
+     old discussions keep every answer as a reply. New replies can have
+     comments.
    - Copy the old server's `shared/post_attachments` folder across and run
      `rake "radiant_forum:import_files[/path/to/post_attachments]"`. Look at
      the files it lists as missing.
    - The settings keep their old names. Set `forum.layout`, and check that
      layout has `<r:forum_css />`, `<r:forum_js />` and `<r:content />`.
    - `locales/en.yml` here has NZFFA's "Archives" wording for it.
+   - The forum has a stylesheet of its own now. Take the old rules for
+     `.post`, `.new_post`, `.forum_header` and `.newmessage` out of the
+     site's stylesheet, or they'll spoil its look. Then set the site's
+     colours there: the gem's README has the five `--forum-*` names.
    - New: a category with groups can email its new posts to them. It's off
      until ticked on the category's edit page. Links in the emails need
      `site.host`, and the sender is `email.address`. Before ticking any, set
