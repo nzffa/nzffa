@@ -16,18 +16,21 @@ levels:
     annual_price: { from_setting: "nzffa.forest_size_0-10_levy" }
     current_account_code: 4-1400
     advance_account_code: 2-3350
+    waived_for_life_members: true
   - key: 11-40
     name: Forest size levy 11 - 40 ha
     description: 11 to 40 hectares planted
     annual_price: { from_setting: "nzffa.forest_size_11-40_levy" }
     current_account_code: 4-1402
     advance_account_code: 2-3350
+    waived_for_life_members: true
   - key: 41-plus
     name: Forest size levy 41+ ha
     description: 41 or more hectares planted
     annual_price: { from_setting: "nzffa.forest_size_41+_levy" }
     current_account_code: 4-1403
     advance_account_code: 2-3350
+    waived_for_life_members: true
 
 add_ons:
   - key: admin

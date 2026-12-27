@@ -9,6 +9,7 @@ everything that is NZFFA's own is in this folder.
 |---|---|
 | `settings.yml` | every Radiant setting, with its value, the old setting it's copied from, or a decision still to make |
 | `levels.yml` | forest size levels, the admin levy, magazine tiers and subscription groups |
+| `special_cases.rb` | makes the old special case codes into special cases |
 | `groups.yml` | moves to the reader group tree |
 | `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
 | `checks.sql` | read-only checks on a copy of the old database |
@@ -104,6 +105,10 @@ manager's engine has them).
    to Dean, then run it again with `APPLY=1` in front. It renames group 255
    Registered, makes it private and takes current members out of it. It adds
    nobody to it, and sends no emails.
+   Run `cutover/special_cases.rb` the same way. It makes the old special case
+   codes (107, 101, 111, 102, 204, 110 and 900) into special cases, and ticks
+   them on the readers they were typed on. It lists any other codes in use:
+   Readers → Special cases shows those too, each with a button to add one.
 5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
    membership pages' own wording). Carry over the site's own locale texts
    from `config/locales/en.yml`
