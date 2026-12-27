@@ -142,12 +142,18 @@ manager's engine has them).
    - The forum has a stylesheet of its own now. Take the old rules for
      `.post`, `.new_post`, `.forum_header` and `.newmessage` out of the
      site's stylesheet, or they'll spoil its look. Then set the site's
-     colours there: the gem's README has the five `--forum-*` names.
+     colours there: the gem's README has the `--forum-*` names.
    - New: a category with groups can email its new posts to them. It's off
      until ticked on the category's edit page. Links in the emails need
-     `site.host`, and the sender is `email.address`. Before ticking any, set
-     up a queue that keeps its jobs through a restart, such as Solid Queue:
-     Rails' default forgets emails it hasn't sent.
+     `site.host`, and the sender is `email.address`.
+   - New: people can follow a topic, and are then emailed about it whatever
+     its category's tick. Posting in a topic follows it. So before the site
+     opens, set up a queue that keeps its jobs through a restart, such as
+     Solid Queue: Rails' default forgets emails it hasn't sent.
+   - New: one daily summary instead of an email for each post. To offer it,
+     add `bin/rails radiant_forum:daily_summaries` to cron, once a day, then
+     turn on `forum.daily_summaries?`.
+   - Nothing posted before the migration is marked as new to anyone.
    - Leave out the site's own `forums/show.html.haml`: the gem now shows a
      category's description that way itself.
 9. Limited files (gem `radiant_downloads`, after the assets and reader gems).
