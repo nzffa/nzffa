@@ -137,7 +137,9 @@ manager's engine has them).
      `rake "radiant_forum:import_files[/path/to/post_attachments]"`. Look at
      the files it lists as missing.
    - The settings keep their old names. Set `forum.layout`, and check that
-     layout has `<r:forum_css />`, `<r:forum_js />` and `<r:content />`.
+     layout has `<r:forum_css />`, `<r:forum_js />` and `<r:content />`, with
+     `<r:content part="signals"/>` for messages. STNZ's had that inside
+     `<r:hide>`, so check.
    - `locales/en.yml` here has NZFFA's "Archives" wording for it.
    - The forum has a stylesheet of its own now. Take the old rules for
      `.post`, `.new_post`, `.forum_header` and `.newmessage` out of the
@@ -155,8 +157,13 @@ manager's engine has them).
      turn on `forum.daily_summaries?`.
    - Nothing posted before the migration is marked as new to anyone.
    - New: pictures can be pasted into posts. Add `bin/rails
-     radiant_forum:tidy_pictures` to cron, once a day, to delete those never
-     posted.
+     radiant_forum:tidy` to cron, once a day, to delete those never posted,
+     and what moderators deleted more than 30 days ago.
+   - New: moderators. Name some for each category, on its page in the admin,
+     and set `forum.reports_to` for reports in categories with none. Reports
+     are emailed, so need the queue above.
+   - New: people can thank each other for posts, unless `forum.thanks?` is
+     turned off.
    - iPhone photos: `bin/rails runner 'p RadiantForum::Photo.reads_heic?'`
      should say `true`. If not, install libheif's HEVC decoder (on Debian and
      Ubuntu, `libheif-plugin-libde265` or `libde265-0`) and restart.
