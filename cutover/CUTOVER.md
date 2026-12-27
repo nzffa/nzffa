@@ -80,7 +80,8 @@ manager's engine has them).
    The membership manager's migration keeps the old tables and rows and
    adds generic columns; the import then fills them and removes NZFFA's
    own columns:
-   - readers: `nzffa_membership_id` → `membership_id`.
+   - readers: `nzffa_membership_id` → `membership_id`, with
+     `membership.own_member_numbers?` on.
    - subscriptions: `ha_of_planted_trees` → `level` ("0 - 10" → `0-10`,
      "11 - 40" → `11-40`, "41+" → `41-plus`); `main_branch_id` → `main_group_id`;
      `receive_tree_grower_magazine`, `tree_grower_delivery_location` and

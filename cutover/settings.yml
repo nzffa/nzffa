@@ -74,6 +74,11 @@ membership.logo_url:
   note: The old forms used http://; check it still exists on the new site.
 membership.currency:
   default: true
+membership.own_member_numbers?:
+  value: "true"
+  note: >-
+    Members keep the numbers they have (Dean, 27 December 2026), and new
+    readers get the next one.
 membership.member_id_label:
   value: Membership ID
   note: Dean, 2026-12-16. The old subjects said "NZFFA ID", the bodies "Membership ID".
@@ -288,6 +293,12 @@ conference.receipt_label_flight_pickup:
 forum.name:
   value: NZFFA Archives
   note: Shown in the forum's headings and links. The old menu link said just "Archives".
+reader.searchable_columns:
+  value: id membership_id forename surname email notes fax mobile physical_address post_line1 post_line2 region postcode contact_person phone organisation post_organisation post_city post_province post_country nickname special_cases
+  note: >-
+    What the search in Readers looks in. This is STNZ's list, copied from
+    NZFFA's site, with nzffa_membership_id now membership_id: the old name
+    would make every search fail. Compare it with NZFFA's own.
 reader.layout:
   decide: The layout the old site used for reader forms.
 reader.registration_words:
