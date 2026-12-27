@@ -154,6 +154,17 @@ manager's engine has them).
      add `bin/rails radiant_forum:daily_summaries` to cron, once a day, then
      turn on `forum.daily_summaries?`.
    - Nothing posted before the migration is marked as new to anyone.
+   - New: pictures can be pasted into posts. Add `bin/rails
+     radiant_forum:tidy_pictures` to cron, once a day, to delete those never
+     posted.
+   - iPhone photos: `bin/rails runner 'p RadiantForum::Photo.reads_heic?'`
+     should say `true`. If not, install libheif's HEVC decoder (on Debian and
+     Ubuntu, `libheif-plugin-libde265` or `libde265-0`) and restart.
+   - **To decide:** photos already in the forum may say where they were
+     taken. New ones don't, unless `forum.attachment.keep_location?` is on.
+     To clean the old ones, after bringing in the files, run
+     `rake radiant_forum:clean_photos`. It can't be undone, so keep the old
+     server's folder.
    - Leave out the site's own `forums/show.html.haml`: the gem now shows a
      category's description that way itself.
 9. Limited files (gem `radiant_downloads`, after the assets and reader gems).
