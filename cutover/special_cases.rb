@@ -20,7 +20,8 @@ CASES = [
   { code: "204", name: "Direct debit",
     note: "Pay for Additional Options separately from the Direct Debit or contact us to change the amount" },
   # The invoice is PF Olsen's now, so the old note telling the member that
-  # it's sent to their head office isn't needed.
+  # it's sent to their head office isn't needed. Check it's still wanted
+  # (CUTOVER.md).
   { code: "110", name: "PF Olsen", description: "PF Olsen's head office is invoiced", paid_by_another: true },
   { code: "900", name: "Options only", description: "The old code did nothing with this" }
 ].freeze
