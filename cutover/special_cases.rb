@@ -6,7 +6,7 @@
 #   bin/rails runner cutover/special_cases.rb            shows the counts, changes nothing
 #   APPLY=1 bin/rails runner cutover/special_cases.rb    does it
 #
-# Check the names and notes with NZFFA first, especially PF Olsen's. The notes
+# Check the names and notes with NZFFA first. The notes
 # are the old printed account's. It shows counts, not members' details.
 EVERYTHING = { free_subscription: true, free_levies: true, free_magazine: true }.freeze
 CASES = [
@@ -19,8 +19,9 @@ CASES = [
   { code: "102", name: "Complimentary magazine", free_magazine: true },
   { code: "204", name: "Direct debit",
     note: "Pay for Additional Options separately from the Direct Debit or contact us to change the amount" },
-  { code: "110", name: "PF Olsen", description: "PF Olsen's head office is invoiced",
-    note: "The invoice for your subscription will be sent directly to PF Olsen's head office. For your information, the preceding were paid last year on your behalf. The following are further subscription options that you may select - please contact NZFFA National Office to amend the invoice" },
+  # The invoice is PF Olsen's now, so the old note telling the member that
+  # it's sent to their head office isn't needed.
+  { code: "110", name: "PF Olsen", description: "PF Olsen's head office is invoiced", paid_by_another: true },
   { code: "900", name: "Options only", description: "The old code did nothing with this" }
 ].freeze
 
@@ -36,6 +37,8 @@ ActiveRecord::Base.transaction do
   end
   left = manager::OldSpecialCases.unmatched
   puts "- codes with no special case: #{left.map { |code, count| "#{code} (#{count})" }.join(', ')}" if left.any?
+  unchosen = manager::SpecialCase.where(paid_by_another: true, payer_id: nil).pluck(:name)
+  puts "- choose who pays, in Readers → Special cases (members are invoiced until then): #{unchosen.join(', ')}" if unchosen.any?
   apply = ENV["APPLY"] == "1"
   puts apply ? "Done." : "Nothing changed. Run it with APPLY=1 to do this."
   raise ActiveRecord::Rollback unless apply

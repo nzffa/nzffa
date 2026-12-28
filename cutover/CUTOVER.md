@@ -109,6 +109,9 @@ manager's engine has them).
    codes (107, 101, 111, 102, 204, 110 and 900) into special cases, and ticks
    them on the readers they were typed on. It lists any other codes in use:
    Readers → Special cases shows those too, each with a button to add one.
+   Then add PF Olsen's head office as a reader, with the email address its
+   invoices go to, and choose it as who pays for everyone with the PF Olsen
+   special case. Until that's done its members are invoiced themselves.
 5. Copy `locales/en.yml` here into the new site's `config/locales/` (the
    membership pages' own wording). Carry over the site's own locale texts
    from `config/locales/en.yml`
