@@ -54,6 +54,17 @@ manager's engine has them).
 
 ## 2. The server
 
+- **MySQL.** The gems were tested on MySQL 8.4 on 30 December 2026. Before
+  cutover:
+  - Check which version of MySQL or MariaDB the server runs
+    (`SELECT VERSION();`). If it isn't MySQL 8, run Radiant's and the gems'
+    tests on that version first.
+  - The site's Radiant must include radiant/radiant#530. Without it, settings
+    with long names or values can't be saved, so the membership manager can't
+    be installed, and on MySQL 5.7 or newer `r:children` gives an error.
+  - Run Radiant's own migrations before any gem's.
+  - MySQL can't undo a migration that stops part way: back up the database
+    before running them.
 - Install libvips for readers' photos and forum pictures (`apt install libvips42`, or
   `libvips42t64` on newer Ubuntu).
 - The site's Gemfile includes `radiant_windcave` (the payment provider
