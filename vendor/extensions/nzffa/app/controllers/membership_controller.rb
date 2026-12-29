@@ -26,6 +26,7 @@ class MembershipController < MarketplaceController
         redirect_to REGISTER_PATH and return
       else
         params[:reader][:email] = params[:reader].delete(:pdnlb)
+        params[:reader] = Reader.own_fields(params[:reader])
       end
       if !current_reader
         # new member
@@ -48,7 +49,7 @@ class MembershipController < MarketplaceController
           @reader.activated_at = DateTime.now
           update_newsletter_preference
           @reader.save!
-          flash[:notice] = "Registration of #{@reader.name} was succesful."
+          flash[:notice] = "Registration of #{ERB::Util.h(@reader.name)} was succesful."
           # TODO: untie this from conference extension;
           redirect_to '/conference_subscriptions/invite/'
         else
@@ -72,6 +73,7 @@ class MembershipController < MarketplaceController
         redirect_to REGISTER_PATH and return
       else
         params[:reader][:email] = params[:reader].delete(:pdnlb)
+        params[:reader] = Reader.own_fields(params[:reader])
       end
 
       @reader.update_attributes(params[:reader])

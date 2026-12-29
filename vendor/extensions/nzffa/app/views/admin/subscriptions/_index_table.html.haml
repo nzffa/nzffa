@@ -14,7 +14,7 @@
       -subscriptions.each do |sub|
         %tr
           %td.name=link_to sub.id, admin_subscription_path(sub) if sub.reader
-          %td= link_to sub.reader.name, edit_admin_reader_path(sub.reader) if sub.reader
+          %td= link_to h(sub.reader.name), edit_admin_reader_path(sub.reader) if sub.reader
           %td=sub.membership_type
           %td=sub.begins_on
           %td=sub.expires_on

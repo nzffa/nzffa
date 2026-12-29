@@ -21,10 +21,10 @@
       - @group.readers.each do |reader|
         %tr
           %td.nzffa_id= reader.nzffa_membership_id
-          %td.name=link_to(reader.name, edit_admin_reader_path(reader))
-          %td= reader.email
-          %td= raw [reader.phone, reader.mobile].select{|f| f.present?}.join('<br>')
-          %td= raw reader.postal_address_array.join('<br>')
+          %td.name=link_to(h(reader.name), edit_admin_reader_path(reader))
+          %td= h(reader.email)
+          %td= raw [reader.phone, reader.mobile].select{|f| f.present?}.map{|f| h(f)}.join('<br>')
+          %td= raw reader.postal_address_array.map{|l| h(l)}.join('<br>')
           %td= pretty_group_links(reader.groups)
       - if @group.readers.empty?
         %tr

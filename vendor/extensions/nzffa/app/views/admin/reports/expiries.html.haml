@@ -12,8 +12,8 @@
       -r = s.reader
       %tr
         %td=r.nzffa_membership_id
-        %td=r.name
+        %td=h(r.name)
         %td
-        %td=r.phone
-        %td=r.mobile
+        %td=h(r.phone)
+        %td=h(r.mobile)
         %td=l s.expires_on

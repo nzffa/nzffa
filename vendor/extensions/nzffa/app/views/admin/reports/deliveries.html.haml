@@ -11,8 +11,8 @@
       - next unless r
       %tr
         %td=r.nzffa_membership_id 
-        %td=r.name
-        %td=r.postal_address
+        %td=h(r.name)
+        %td=h(r.postal_address)
         %td=pluralize(s.nz_tree_grower_copies, "copy")
         %td
           -if r.group_ids.include?(209)

@@ -1,4 +1,4 @@
-%p Dear #{@subscription.reader.forename} #{@subscription.reader.surname},
+%p Dear #{h(@subscription.reader.forename)} #{h(@subscription.reader.surname)},
 
 %p Your NZFFA subscription will expire in #{@subscription.days_to_expire} days
 

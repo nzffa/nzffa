@@ -19,7 +19,7 @@
       GST# 13-843-503
     </p>
     <h1>DONATION RECEIPT ACKNOWLEDGEMENT</h1>
-    <%= simple_format [@reader.name, @reader.postal_address.to_s].flatten.join("\n") %>
+    <%= simple_format h([@reader.name, @reader.postal_address.to_s].flatten.join("\n")) %>
   
     <p>This formally acknowledges your donation of $ <%= @order.subscription.research_fund_contribution_amount.to_i %>.00 on <%= @order.paid_on.strftime("%d %b %Y") %> to the NZFFA Research Fund.</p>
 
