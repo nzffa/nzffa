@@ -40,13 +40,15 @@ module ReaderMixin
       :is_resigned => NzffaSettings.resigned_members_group_id }
 
     group_membership_shortcuts.each do |method_name, group_id|
+      group_id = group_id.to_i
       define_method(method_name) do
-        self.group_ids.include? group_id
+        group_id > 0 && self.group_ids.include?(group_id)
       end
 
       alias_method  "#{method_name}?", method_name
 
       define_method("#{method_name}=") do |raw_value|
+        return if group_id <= 0
         belong_to_group = if raw_value.is_a? String
                             raw_value.to_i == 1
                           else
