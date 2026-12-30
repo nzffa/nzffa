@@ -114,6 +114,11 @@ UNION ALL
 SELECT 'snippet', id, name FROM snippets
 WHERE content REGEXP '<r:(search|nav|related_pages|highlight|truncate_and_strip|div|span|p|a|li|ul|img|h[1-6]|section|article)[ :/>]';
 
+-- 14a. Google's search box.
+SELECT page_id, name FROM page_parts WHERE content LIKE '%cse.google%' OR content LIKE '%gcse%';
+SELECT id, name FROM layouts WHERE content LIKE '%cse.google%' OR content LIKE '%gcse%';
+SELECT id, name FROM snippets WHERE content LIKE '%cse.google%' OR content LIKE '%gcse%';
+
 -- 15. Pages of the ReaderPage type, the settings pages could show, and
 --     everything with a tag for membership, officers, branches, menus by
 --     descendant, fragment caching or settings.

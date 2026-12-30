@@ -274,13 +274,33 @@ manager's engine has them).
       `r:ul` and the like). With both, `r:nav` is the menu, as before.
     - `radiant_direct_link`: leave `dev.host` blank until the site has a dev
       address, then set it. Unpublished pages are plain text without one, and
-      link there with one.
+      link there with one. It's called Page Finder in the admin now, and has a
+      box above the page list for finding a page.
     - Group admins can't add or change Radius tags on their pages
       (`radiant_page_reader_group_permissions`). Tags already in a page stay,
       and only an administrator or designer can change them. Move what a
       group's pages need into the layout, or into a part of a page above
       that the layout shows with `r:content part="..." inherit="true"`.
-14. Tags under their old names. They still work, so this can wait until the site
+14. The site's own search, `radiant_search`, in place of Google's search box and
+    the old `radiant-search-extension`. NZFFA's pages haven't been checked for
+    either yet, as there's no copy of its database.
+    - Copy and run its migration, then `bin/rails radiant_search:fill`, which
+      gets every page's words ready to search. The old gem goes.
+    - Check 14 lists the pages of the search type and where the search tags are,
+      and check 14a where Google's box is. The old tags still work.
+    - If there's no search page, make one with the button in Settings, Search.
+      If there is, add `<r:search:pages />` to it for the links to more results,
+      and `<r:search:sign_in />`.
+    - In place of Google's script and its `gcse` element, put
+      `<r:search:form below="/" />` in the layout. For a box that searched one
+      section, give that section's address in `below`.
+    - A results page that uses `r:if_path` to show one section hides most of its
+      results, now they come ten to a page. Use `below` on the form instead.
+    - STNZ's `cutover/search.rb`, in its own repository, makes these changes for
+      its pages, and can be copied for NZFFA's.
+    - Try a search signed out, then signed in as a member. Each should find only
+      the pages that person can open.
+15. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17
     lists where they are.
     NZFFA's pages haven't been checked yet: there's no copy of its database.
@@ -338,6 +358,7 @@ or copied from.
   link, conference setup, levies and fees in Settings, the Xero page, renewal
   reminders, CKEditor 5, and tags (Available Tags in the page editor).
 - **Pictures** show the old admin screens, so they need taking again.
-- **Leave out** what's gone, such as `r:search` and the old rake tasks' names.
+- **Leave out** what's gone, such as the old rake tasks' names. The search tags
+  are in `radiant_search`'s manual.
 - Links to a help page break if its address changes: keep the address, or
   redirect it.
