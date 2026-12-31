@@ -71,6 +71,12 @@ manager's engine has them).
   extension); `settings.yml` chooses it in `membership.payment_provider`.
 - The Gemfile includes `radiant_xero` too, which sends orders to Xero and
   marks them paid. Its tables are the old site's, kept.
+- Two-step login for the admin, `radiant_two_step`. Copy and run its migration.
+  It changes nothing until people are asked to use it (see "After cutover").
+  - Keep a safe copy of the site's `secret_key_base`, and take it along if the
+    site moves again. Without it, the codes from people's phones can't be
+    checked.
+  - The server's clock has to be right, to within half a minute (`timedatectl`).
 - Choose where uploads live (`config/storage.yml`): local disk on one
   server, or a cloud service.
 - Rails credentials (never in this repository):
@@ -342,6 +348,18 @@ manager's engine has them).
 - Pages using `r:forum:topics:latest`, `r:forum:topics:each` or
   `r:forum:posts:each` (check 12) list public forums' topics only. If
   `forum.public?` is off, they show nothing.
+- Two-step login. A week or two after the move:
+  - Two administrators set it up first, under Settings, Personal, and keep their
+    recovery codes. Then neither can be locked out for good.
+  - In Settings, Two-step login, set "Who has to use it" to "Administrators".
+    Leave browsers remembered for 30 days. Group admins can choose to use it.
+  - Tell the other administrators before that. They need an authenticator app on
+    their phone, and are taken through setting it up when they next log in.
+    Ask each to do it that week: until then, their password alone is enough.
+  - Users with no email address aren't told when it's turned on or off for them.
+    Check that each administrator has one.
+  - If nobody can get in, the server's administrator can run
+    `bin/rails "radiant_two_step:off[login]"`, with the person's login.
 
 ## 5. Last: rewrite the admin help pages
 
