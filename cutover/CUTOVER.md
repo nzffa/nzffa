@@ -12,6 +12,7 @@ everything that is NZFFA's own is in this folder.
 | `special_cases.rb` | makes the old special case codes into special cases |
 | `groups.yml` | moves to the reader group tree |
 | `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
+| `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 
@@ -306,7 +307,18 @@ manager's engine has them).
       its pages, and can be copied for NZFFA's.
     - Try a search signed out, then signed in as a member. Each should find only
       the pages that person can open.
-15. Tags under their old names. They still work, so this can wait until the site
+15. Spans and comments round Radius tags. They kept CKEditor 4 from changing the
+    tags, and CKEditor 5 doesn't need them. Do this before anybody edits pages
+    on the new site.
+    - Back up the database. Run `bin/rails runner cutover/radius_tags.rb` to see
+      what it would do, then again with `APPLY=1` in front to do it. It does
+      everything or nothing, and only on pages: not layouts or snippets.
+    - It leaves a comment that hides more than an opening or closing tag, and
+      lists it.
+    - Tried on Specialty Timbers' pages, where visitors saw no difference.
+      NZFFA's haven't been tried, as there's no copy of its database, so look at
+      a few of the pages it changes.
+16. Tags under their old names. They still work, so this can wait until the site
     has settled, but do it before a Radiant release drops them. Check 17
     lists where they are.
     NZFFA's pages haven't been checked yet: there's no copy of its database.
