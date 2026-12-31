@@ -80,6 +80,10 @@ manager's engine has them).
   - The server's clock has to be right, to within half a minute (`timedatectl`).
 - Choose where uploads live (`config/storage.yml`): local disk on one
   server, or a cloud service.
+- Let the web server take uploads of 100 MB (nginx: `client_max_body_size
+  100m;`). Radiant makes a picture over `assets.max_asset_size` smaller, but
+  only if it gets past the web server, whose own limit may be lower. It takes
+  pictures of up to 50 MB, and one form can send several files.
 - Rails credentials (never in this repository):
   - `windcave:` REST API `username` and `api_key`
   - `xero:` the Xero app's client id and secret
