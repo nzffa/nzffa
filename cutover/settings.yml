@@ -157,13 +157,29 @@ membership.subscription_form_path:
     The address of the printable subscription form (the PDF in the asset
     named by the old nzffa.subscription_form_asset_id setting) once it's on
     the new site, or blank for no link on the registration page.
+membership.address_needed:
+  value: magazine
+  note: >-
+    Only to post the magazine (Dean, 31 December 2026). That's every member,
+    or only those who choose it, by the magazine's pricing below. Change it
+    to always if NZFFA's rules need every member's address.
 membership.features.magazine?:
   value: "true"
 membership.magazine.name:
   value: NZ Tree Grower
+membership.magazine.format:
+  value: posted
+membership.magazine_group_id:
+  value: ""
+  note: Only for an electronic magazine. The delivery tiers have their own groups (levels.yml).
 membership.magazine.member_pricing:
-  value: tier
-  note: Members chose a delivery location (New Zealand, Australia, everywhere else) and a number of copies; tiers are in levels.yml.
+  decide: >-
+    Does every member get the magazine (tier), or only those who choose it
+    (optional)? The old form gave it to every full member, and only casual
+    members chose. The words on the registration page say it's optional and
+    an additional $58 (reader.registration_words); change them if every
+    member gets it.
+  note: Either way they choose a delivery location (New Zealand, Australia, everywhere else) and a number of copies; tiers are in levels.yml.
 membership.magazine.member_price:
   value: ""
 membership.magazine.member_account_code:
