@@ -13,6 +13,7 @@ everything that is NZFFA's own is in this folder.
 | `groups.yml` | moves to the reader group tree |
 | `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
 | `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
+| `table_classes.rb` | counts the classes on the pages' tables, to settle the editor's table styles; it changes nothing |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 
@@ -362,6 +363,20 @@ manager's engine has them).
     - `r:navigation` with `urls` needs Radiant's fix for it (radiant/radiant#515).
     - `lib/tasks/pests.rake`, which imported the pest pages in 2009, uses
       `Page.find_by_url`, which fails on Rails 8. Leave it out of the new site.
+17. Table classes. The page editor's table menu offers the classes listed in
+    `ck_editor.table_styles`. NZFFA has used the same ones as Specialty Timbers
+    (px1, px2, px4, myTable and floatbox), but may not still use them all, so
+    check before setting the list.
+    - Run `bin/rails runner cutover/table_classes.rb`. It lists the classes on
+      the pages' tables, how many tables have each, and which stylesheets have
+      rules for them. It changes nothing.
+    - Settle the list and the names with NZFFA, then set it in Settings,
+      General, under CKEditor. Specialty Timbers' list is in `settings.yml` to
+      start from. Leave out a class that no table uses or no stylesheet has
+      rules for, and add any others the check finds that are worth offering.
+    - Existing tables keep their classes, listed or not. To take the widths and
+      other inline formatting off a table, open its page in the editor, click in
+      the table and choose "Remove widths and formatting" in that menu.
 
 ## 4. After cutover
 

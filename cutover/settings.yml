@@ -335,3 +335,6 @@ reader.default_country:
 reader.show_nicknames?:
   default: true
   note: Off, so the forms don't ask for a nickname. The old membership forms didn't.
+ck_editor.table_styles:
+  decide: 'The classes the page editor offers for tables, and their names in the menu, once table_classes.rb has been run (CUTOVER.md, 3, step 17). To start from: "px1, px1 floating right = px1 floatbox, px2, px4, myTable", as on Specialty Timbers. Blank leaves only "Remove widths and formatting" in the menu.'
+  note: NZFFA may not still use all the classes Specialty Timbers does, so run the check first (Dean, 1 January 2027).
