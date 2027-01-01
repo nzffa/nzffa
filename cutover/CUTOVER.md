@@ -14,6 +14,7 @@ everything that is NZFFA's own is in this folder.
 | `registered.rb` | makes group 255 the Registered group, for people with an account who aren't members yet |
 | `radius_tags.rb` | takes out the plain `<span>`s and `<!-- -->` that kept CKEditor 4 from changing Radius tags |
 | `table_classes.rb` | counts the classes on the pages' tables, to settle the editor's table styles; it changes nothing |
+| `own_links.rb` | lists links and pictures that have the site's own full address, to shorten; it changes nothing |
 | `checks.sql` | read-only checks on a copy of the old database |
 | `check_settings.rb` | checks `settings.yml` against the membership manager's and `radiant_xero`'s lists of settings, and lists what's still to decide: `ruby -I path/to/Radiant-membership-manager-extension/lib -I path/to/radiant-xero/lib cutover/check_settings.rb` |
 
@@ -377,6 +378,22 @@ manager's engine has them).
     - Existing tables keep their classes, listed or not. To take the widths and
       other inline formatting off a table, open its page in the editor, click in
       the table and choose "Remove widths and formatting" in that menu.
+
+18. Links with the site's own full address, such as `https://www.nzffa.org.nz/adverts/`.
+    They're better as `/adverts/`, which still works if the site moves to another
+    address. They work as they are, so this can wait until the site has settled.
+    - Run `bin/rails runner cutover/own_links.rb`. It lists them by page, snippet
+      and layout, newsletters apart. It changes nothing.
+    - If NZFFA has too many to do by hand, Find/Replace, under Content in the
+      admin, can change them. Back up first, as it has no undo, and check the
+      newsletters afterwards, as it changes those too.
+    - Shorten those in pages: click the link in the editor, open its form and
+      press Update, and the editor takes the address off. Change a picture's, or
+      a link in a page that isn't in CKEditor, in its code. Files and forum
+      topics keep their addresses in the move, so links to them can be shortened
+      too.
+    - Leave the full address in a newsletter that's still emailed from its page,
+      as a short link leads nowhere in an email.
 
 ## 4. After cutover
 
